@@ -1,0 +1,92 @@
+{% extends 'user/commonpageuser.html' %}
+{% load static %}
+{% block content %}
+
+{% for message in messages %} 
+<script>alert('{{ message }}');</script>   
+{% endfor %}
+
+<style type="text/css">
+  #log {
+    background-color: rgba(233, 98, 127, 0.89);
+    margin: 10px 150px;
+    padding: 50px;
+    color: white;
+    width: 1000px;
+    float: left;
+  }
+
+  td,
+  th {
+    padding: 10px;
+  }
+
+  #tbl {
+    width: 900px;
+  }
+
+  a {
+    color: #ebd231;
+  }
+
+  table {
+    border-collapse: collapse;
+    border: none;
+  }
+
+  th {
+    background-color: black;
+    color: #ebd231;
+  }
+
+  tr:nth-child(odd) {
+    background-color: silver;
+  }
+</style>
+<h2 class="heading-agileinfo text-center pb-4">Rent<span> Cart</span></h2>
+
+{% if order %}
+<div style="margin: 100px">
+  {% if cart %}
+  <table border="0" style="margin: 50px">
+    <tr>
+        <th>IMAGE</th>
+        <th>ITEM</th>
+        <th>RENT</th>
+        <th>RENTED DATE</th>
+        <th>RETURN DATE</th>
+        <th>TOTAL</th>
+        <th colspan="2"></th>
+    </tr>
+    {% for data in cart %}
+    <tr>
+      <td>
+        <img src="../static/media/{{data.product.images}}" width="200" alt="" />
+      </td>
+      <td>{{data.product.productname}}</td>
+      <td>{{data.product.rent}}</td>
+      <td>{{data.rented_date}}</td>
+      <td>{{data.return_date}}</td>
+      <td>{{data.total}}</td>
+
+
+      <td>
+        <a href="/deleterentcart?id={{data.id}}" class="btn btn-danger">Delete</a>
+      </td>
+    </tr>
+    {% endfor %}
+    <tr>
+      <td colspan="8" class="text-center"><a href="/rentpayment?id={{oid}}" class="btn btn-danger"
+          type="submit">Checkout</a></td>
+    </tr>
+
+
+  </table>
+  {% endif %}
+</div>
+{% else %}
+<h1 class="text-center m-3">No items in cart.</h1>
+{% endif %}
+
+
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends 'commonpage.html'%}
+{% load static %}
+{% block content %}
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <section class="contact py-lg-5">
+       <div class="container py-5">
+           <div class="title-section pb-sm-5 pb-3">
+              <h2 class="heading-agileinfo text-center pb-4">registration<span>form</span></h2>
+           </div>
+           <div class="inner-sec-w3layouts-agileinfo">
+               <div class="contact_grid_right mt-5">
+                       <div class="contact_left_grid">
+                            <input type="text" name="username" id="username" placeholder="username" required="">
+                            <input type="email" name="email" id="email" placeholder="email id" required="">
+                            <label for="image">Image</label>
+                            <input type="file" name="image" id="email" required="">
+
+                            <input  type="password" name="password" id="password" placeholder="password" required="" pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$" title="Password must be at least 8 characters long and contain at least one lowercase letter, one uppercase letter, one digit, and one special character.">
+                            <input type="text" name="phoneNum" id="clubname" placeholder="Phone number" minlength="10" maxlength="10" required>
+                            <input type="text" name="clubname" id="clubname" placeholder="club name" required="" pattern="[a-zA-Z ]+">
+                            <input type="submit" value="Register">
+                            {% comment %} <input type="reset" value="Clear"> {% endcomment %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</form>
+{% endblock %}

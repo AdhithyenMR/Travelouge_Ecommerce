@@ -1,0 +1,31 @@
+{% extends 'club/commonpageclub.html'%}
+{% load static %}
+{% block content %}
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <section class="contact py-lg-5">
+       <div class="container py-5">
+           <div class="title-section pb-sm-5 pb-3">
+              <h2 class="heading-agileinfo text-center pb-4">edit<span>profile</span></h2>
+           </div>
+           <div class="inner-sec-w3layouts-agileinfo">
+               <div class="contact_grid_right mt-5">
+                       <div class="contact_left_grid">
+                            <input type="text" name="username" id="username" value="{{user.username}}" placeholder="username" >
+                            <input type="text" name="clubname" id="clubname" value="{{user.clubname}}" placeholder="club name" pattern="[a-zA-Z ]+">
+                            <input type="text" name="phoneNum" id="clubname" value="{{user.phonenumber}}" minlength="10" maxlength="10" required>
+                            <input type="file" name="image" id="email" value="{{user.images}}" required="">
+                            
+                            <input type="submit" value="Save">
+                            <input type="reset" value="Clear">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</form>
+{% endblock %}

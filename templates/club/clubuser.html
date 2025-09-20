@@ -1,0 +1,37 @@
+{% extends "club/commonpageclub.html" %}
+{% load static %}
+{% block content %}
+{% for message in messages %} 
+    <script>alert('{{ message }}');</script>   
+{% endfor %}
+<div class="container d-flex justify-content-center">
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {% for data in club %}
+        <div class="card">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="flex-shrink-0">
+                        <!-- Profile image -->
+                        <a href="./static/media/file/{{data.image}}">
+                          <img src="../static/media/{{data.image}}" alt="../static/media/{{data.image}}" class="rounded-circle" width="100" height="100">
+                        </a>
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                        <!-- Profile details -->
+                        <h5 class="card-title">{{data.clubname}}</h5>
+                        <p class="card-text">Email: {{data.email}}</p>
+                        <p class="card-text">Phone: {{data.phonenumber}}</p>
+                        <p class="card-text">Club: {{data.username}}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer">
+                <!-- Edit profile button -->
+                <a href="/editclub" class="btn btn-primary">Edit Profile</a>
+            </div>
+        </div>
+        {% endfor %}
+    </form>
+</div>
+{% endblock %}
